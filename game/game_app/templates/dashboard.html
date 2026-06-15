@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <nav class="flex justify-between px-8 py-4 border-b border-black mb-10">
+      <form action="profile/{{user.id}}">
+        {%csrf_token%}
+        <h1 class="font-bold text-3xl">
+          <button type="submit">
+            Welcome {{user.first_name}} {{user.last_name}}
+          </button>
+        </h1>
+      </form>
+      <form action="logout" method="post">
+        {%csrf_token%}
+        <button type="submit" class="underline text-blue-500">Logout</button>
+      </form>
+    </nav>
+    <div class="flex justify-between mx-auto max-5xl gap-5">
+      <form action="dashboard/create_game" method="post">
+        {%csrf_token%}
+        <div class="flex w-full gap-2 pb-4">
+          <label for="name" class="w-24 whitespace-nowrap">Game Name: </label>
+          <input name="name" type="text" class="border border-black w-full" />
+        </div>
+        <div class="flex w-full gap-2 pb-4">
+          <label for="name" class="w-24 whitespace-nowrap">Genre: </label>
+          <select name="name">
+            <option value="action">Action</option>
+            <option value="drama">Drama</option>
+            <option value="romantic">Romantic</option>
+          </select>
+        </div>
+        <div class="flex w-full gap-2 pb-4">
+          <label for="release_date" class="w-24 whitespace-nowrap"
+            >Release date:
+          </label>
+          <input
+            name="release_date"
+            type="date"
+            class="border border-black w-full"
+          />
+        </div>
+        <div class="flex w-full gap-2 pb-4">
+          <label for="description" class="w-24 whitespace-nowrap"
+            >Description:
+          </label>
+          <textarea
+            name="description"
+            class="border border-black w-full"
+          ></textarea>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="border border-black px-4 py-2">
+            Create game
+          </button>
+        </div>
+      </form>
+      <table class="border border-black corder-collapse w-full">
+        <tr class="divide-x divide-black">
+          <th class="border-b border-black p-2">Game</th>
+          <th class="border-b border-black p-2">Genre</th>
+          <th class="border-b border-black p-2">Release date</th>
+        </tr>
+        {%for game in games%}
+        <tr class="divide-x divide-black">
+          <td class="border-b border-black p-2">
+            <form action="game/{{game.id}}">
+              {%csrf_token%}<button type="submit">{{game.name}}</button>
+            </form>
+          </td>
+          <td class="border-b border-black p-2">{{game.genre}}</td>
+          <td class="border-b border-black p-2">{{game.release_date}}</td>
+        </tr>
+        {%endfor%}
+      </table>
+    </div>
+  </body>
+</html>

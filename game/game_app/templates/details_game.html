@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>details game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <nav class="flex justify-between px-8 py-4 border-b border-black mb-10">
+      <form action="profile/{{user.id}}">
+        {%csrf_token%}
+        <h1 class="font-bold text-3xl">
+          <button type="submit">
+            Welcome {{user.first_name}} {{user.last_name}}
+          </button>
+        </h1>
+      </form>
+
+      <form action="logout" method="post">
+        {%csrf_token%}
+        <button type="submit" class="underline text-blue-500">Logout</button>
+      </form>
+    </nav>
+    <div class="flex justify-between px-20">
+      <div>
+        <div class="flex w-full gap-4 pb-4">
+          <label class="w-24 whitespace-nowrap">Game name: </label>
+          <p>{{game.name}}</p>
+        </div>
+        <div class="flex w-full gap-4 pb-4">
+          <label class="w-24 whitespace-nowrap">Genre: </label>
+          <p>{{game.genre}}</p>
+        </div>
+        <div class="flex w-full gap-4 pb-4">
+          <label class="w-24 whitespace-nowrap">Description: </label>
+          <p>{{game.description}}</p>
+        </div>
+
+        <div>
+          <form action="game/add_to_favorite" action="post">
+            {%csrf_token%}
+            <button
+              type="submit"
+              class="bodrer border-black bg-purple-500 text-ehite px-5 py-2"
+            >
+              Add to Fav
+            </button>
+          </form>
+          <button
+            class="text-purple-500 bg-white border border-purple-500 px-3 py-2"
+          >
+            Rate
+          </button>
+        </div>
+      </div>
+
+      <table>
+        <h1>The players who likes this game</h1>
+
+        <tr class="divide-x divide-black">
+          <th class="border-b border-black p-2">ID</th>
+          <th class="border-b border-black p-2">Player name</th>
+          <th class="border-b border-black p-2">Rate</th>
+        </tr>
+        {%for user in game.who_likes.all%} {%for game in user.liked.all%}
+        <tr class="divide-x divide-black">
+          <td class="border-b border-black p-2">{{user.id}}</td>
+          <td class="border-b border-black p-2">
+            <form action="profile/{{user.id}}" method="post">
+              {%csrf_token%}
+              <button type="submit" class="underline text-blue-500">
+                {{game.name}}
+              </button>
+            </form>
+          </td>
+          <td class="border-b border-black p-2">Rate</td>
+        </tr>
+        {%endfor%} {%endfor%}
+      </table>
+    </div>
+  </body>
+</html>

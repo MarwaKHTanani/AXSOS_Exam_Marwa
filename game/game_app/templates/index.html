@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>login and register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <div class="flex p-10 justify-around mx-auto gap-4">
+      <form action="register" method="post" class="max-3xl">
+        {%csrf_token%}
+        <div class="flex w-96 gap-2 pb-4">
+          <label for="first_name" class="w-24 whitespace-nowrap"
+            >First Name:
+          </label>
+          <input
+            name="first_name"
+            type="text"
+            class="border border-black w-full"
+          />
+        </div>
+        <div class="flex w-96 gap-2 pb-4">
+          <label for="last_name" class="w-24 whitespace-nowrap"
+            >Last Name:
+          </label>
+          <input
+            name="last_name"
+            type="text"
+            class="border border-black w-full"
+          />
+        </div>
+        <div class="flex w-96 gap-2 pb-4">
+          <label for="email" class="w-24 whitespace-nowrap">Email: </label>
+          <input name="email" type="email" class="border border-black w-full" />
+        </div>
+        <div class="flex w-96 gap-2 pb-4">
+          <label for="date_of_birth" class="w-24 whitespace-nowrap"
+            >Date of birth:
+          </label>
+          <input
+            name="date_of_birth"
+            type="date"
+            class="border border-black w-full"
+          />
+        </div>
+        <div class="flex w-96 gap-2 pb-4">
+          <label for="password" class="w-24 whitespace-nowrap"
+            >Password:
+          </label>
+          <input
+            name="password"
+            type="password"
+            class="border border-black w-full"
+          />
+        </div>
+        <div class="flex w-96 gap-2 pb-4">
+          <label for="confirm_pw" class="w-24 whitespace-nowrap"
+            >Confirm password:
+          </label>
+          <input
+            name="confirm_pw"
+            type="password"
+            class="border border-black w-full"
+          />
+        </div>
+        <!-- <div class="flex w-96 gap-2 pb-4">
+          <label for="avatar" class="w-24 whitespace-nowrap">Avatar: </label>
+          <input
+            name="avatar"
+            type="image"
+            class="border border-black w-full"
+          />
+        </div> -->
+        <div class="text-center">
+          <button type="submit" class="border border-black px-4 py-2">
+            Create account
+          </button>
+        </div>
+      </form>
+      <form action="login" method="post" class="max-3xl">
+        {%csrf_token%}
+        <div class="flex w-96 gap-2 pb-4">
+          <label for="email" class="w-24 whitespace-nowrap">Email: </label>
+          <input name="email" type="email" class="border border-black w-full" />
+        </div>
+        <div class="flex w-96 gap-2 pb-4">
+          <label for="password" class="w-24 whitespace-nowrap"
+            >Password:
+          </label>
+          <input
+            name="password"
+            type="password"
+            class="border border-black w-full"
+          />
+        </div>
+        <div class="text-center">
+          <button type="submit" class="border border-black px-4 py-2">
+            Create account
+          </button>
+        </div>
+      </form>
+    </div>
+    {%if messages%}
+    <ul>
+      {%for message in messages%}
+      <li>{{message}}</li>
+      {%endfor%}
+    </ul>
+    {%endif%}
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <nav class="flex justify-between px-8 py-4 border-b border-black mb-10">
+      <form action="profile/{{user.id}}">
+        {%csrf_token%}
+        <h1 class="font-bold text-3xl">
+          <button type="submit">
+            Welcome {{user.first_name}} {{user.last_name}}
+          </button>
+        </h1>
+      </form>
+      <form action="logout" method="post">
+        {%csrf_token%}
+        <button type="submit" class="underline text-blue-500">Logout</button>
+      </form>
+    </nav>
+    <div class="flex flex-col">
+      <div>
+        <h1 class="text-3xl font-bold mb-6">Player Info</h1>
+        <div class="flex w-full gap-4 pb-4">
+          <label class="w-24 whitespace-nowrap">Name: </label>
+          <p>{{user.first_name}} {{user.last_name}}</p>
+        </div>
+        <div class="flex w-full gap-4 pb-4">
+          <label class="w-24 whitespace-nowrap">Email: </label>
+          <p>{{user.email}}</p>
+        </div>
+        <div class="flex w-full gap-4 pb-4">
+          <label class="w-24 whitespace-nowrap">DOB: </label>
+          <p>{{user.date_of_birth}}</p>
+        </div>
+      </div>
+      <div>
+        <table>
+          <tr class="divide-x divide-black">
+            <th class="border-b border-black p-2">ID</th>
+            <th class="border-b border-black p-2">Game</th>
+          </tr>
+          {%for user in game.who_likes.all%} {%for game in user.liked.all%}
+          <tr class="divide-x divide-black">
+            <td class="border-b border-black p-2">{{user.id}}</td>
+            <td class="border-b border-black p-2">{{game.name}}</td>
+          </tr>
+          {%endfor%} {%endfor%}
+        </table>
+      </div>
+    </div>
+  </body>
+</html>
